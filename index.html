@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adithi Ankam — Full Stack Developer | React · Next.js · FastAPI</title>
+<meta name="description" content="Adithi Ankam — Full Stack Developer building production web apps with React, Next.js, TypeScript, Python and FastAPI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #ff6a2b;
+    --cream: #fff4ec;
+    --light: #fff8f1;
+    --ink: #3a1306;
+    --deep: #2a0c03;
+    --dark: #241008;
+    --muted: #7a4b38;
+    --muted-dark: #d9b8a6;
+    --padx: clamp(20px, 4.055vw, 64px);
+    --pady: clamp(48px, 6vw, 88px);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font: 400 17px/1.6 "Archivo", system-ui, sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  ul, ol { list-style: none; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  .h2 {
+    font-size: clamp(46px, 7.5vw, 120px);
+    font-weight: 900; line-height: .92; letter-spacing: -.035em;
+    text-transform: uppercase; margin-bottom: clamp(36px, 5.07vw, 80px);
+  }
+  .h3 { font-size: clamp(20px, 2.23vw, 32px); font-weight: 800; line-height: 1.15; letter-spacing: -.02em; }
+
+  .sec { padding: var(--pady) var(--padx); position: relative; }
+  .in { max-width: 1400px; margin: 0 auto; }
+  .on-dark { background: var(--dark); color: var(--light); }
+  .on-orange { background: var(--orange); color: var(--ink); }
+
+  /* ---------- Header ---------- */
+  .top {
+    position: absolute; inset: 0 0 auto 0; z-index: 20;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 34px var(--padx);
+  }
+  .mark { display: flex; align-items: center; gap: 9px; font-size: 21px; font-weight: 900; letter-spacing: -.03em; }
+  .topnav { display: flex; gap: 24px; font-size: 14px; font-weight: 600; }
+  .topnav a { padding: 10px 0; position: relative; }
+  .topnav a::after { content: ""; position: absolute; left: 0; right: 100%; bottom: 6px; height: 2px; background: currentColor; transition: right .25s; }
+  .topnav a:hover::after { right: 0; }
+  .top-end { display: flex; align-items: center; gap: 10px; }
+  .talk { background: var(--ink); color: var(--light); font-size: 14px; font-weight: 600; padding: 11px 20px; border-radius: 999px; transition: transform .2s; }
+  .talk:hover { transform: translateY(-2px); }
+  .mnav { position: relative; display: none; }
+  .mnav-btn { width: 44px; height: 44px; border-radius: 999px; border: 1.6px solid var(--ink); background: transparent; color: var(--ink); display: grid; place-items: center; cursor: pointer; }
+  .mnav-panel {
+    position: absolute; right: 0; top: 54px; width: 220px; padding: 10px;
+    background: var(--dark); color: var(--light); border-radius: 20px;
+    box-shadow: 0 30px 60px -20px rgba(36,16,8,.7);
+    opacity: 0; transform: translateY(-8px) scale(.97); pointer-events: none; transition: .2s;
+  }
+  .mnav.open .mnav-panel { opacity: 1; transform: none; pointer-events: auto; }
+  .mnav-link { display: block; font-weight: 700; padding: 10px 14px; border-radius: 12px; }
+  .mnav-link:hover { background: rgba(255,248,241,.08); }
+
+  /* ---------- Hero / pendulum ---------- */
+  .pd {
+    position: relative; height: 100vh; min-height: 560px; max-height: 1100px;
+    background: var(--orange); overflow: hidden; color: var(--light);
+    touch-action: pan-y;
+  }
+  .pd-glow { position: absolute; inset: 0; background: radial-gradient(60% 55% at 50% 50%, rgba(255,160,110,.55), rgba(255,106,43,0) 70%); pointer-events: none; }
+  .pd-line {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center;
+    font-size: clamp(44px, 8.4vw, 140px); font-weight: 900; line-height: .9; letter-spacing: -.035em; text-transform: uppercase;
+    padding: 0 var(--padx); pointer-events: none;
+  }
+  .pd-line span { max-width: 8.2em; }
+  .pd-q { color: var(--ink); }
+  .pd-a { color: var(--light); }
+  .pd-hit { position: absolute; left: 8%; right: 8%; top: 22%; height: 44%; z-index: 2; }
+  .pd-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; overflow: visible; }
+  .pd-shadow {
+    position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none;
+    border-radius: 30%; background: rgba(40, 10, 0, .36); filter: blur(14px);
+  }
+  .pd-tile {
+    position: absolute; left: 0; top: 0; z-index: 4; cursor: grab; touch-action: none;
+    border-radius: 30%;
+    background:
+      radial-gradient(120% 90% at 25% 15%, rgba(255,255,255,.14), rgba(255,255,255,0) 45%),
+      linear-gradient(150deg, #4b1a09 0%, #2a0c03 55%, #1b0601 100%);
+    box-shadow:
+      inset 0 2px 0 rgba(255,220,200,.18),
+      inset 0 -8px 14px rgba(0,0,0,.45),
+      inset -6px 0 10px rgba(0,0,0,.25);
+    display: grid; place-items: center;
+    color: var(--orange); font-weight: 900; letter-spacing: -.03em;
+    text-shadow: 0 1px 0 #c44611, 0 2px 0 #8f300a, 0 4px 8px rgba(0,0,0,.4);
+    user-select: none;
+  }
+  .pd-tile.grabbing { cursor: grabbing; }
+  .pd-foot { position: absolute; left: 0; right: 0; bottom: 34px; text-align: center; z-index: 1; }
+  .tagline { font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); }
+
+  /* ---------- About ---------- */
+  .about { display: grid; grid-template-columns: 1.353fr 1fr; gap: clamp(32px, 6.08vw, 96px); align-items: center; }
+  .about .h2 { margin-bottom: clamp(24px, 3.04vw, 48px); }
+  .about .copy { font-size: clamp(18px, 1.93vw, 26px); line-height: 1.5; }
+  .portrait { position: relative; padding-top: 96px; width: 100%; max-width: 330px; justify-self: center; transform-origin: 50% -400px; animation: sway 6s ease-in-out infinite; }
+  .portrait::before { content: ""; position: absolute; left: 50%; top: -400px; height: 480px; width: 2.4px; margin-left: -1.2px; background: var(--deep); }
+  .portrait::after { content: ""; position: absolute; left: 50%; top: 70px; width: 18px; height: 18px; margin-left: -9px; border: 3px solid var(--deep); border-radius: 50%; background: var(--cream); }
+  .portrait img {
+    display: block; width: 100%; aspect-ratio: 1; object-fit: cover;
+    border: 12px solid var(--deep); border-radius: 24%; background: var(--orange);
+    box-shadow: 0 40px 60px -30px rgba(40,10,0,.6);
+  }
+  @keyframes sway { 0%,100% { transform: rotate(-.8deg); } 50% { transform: rotate(.8deg); } }
+  #about { overflow: hidden; }
+
+  /* ---------- Cord timeline ---------- */
+  .cordlist { position: relative; display: grid; gap: clamp(32px, 4.56vw, 72px); padding-left: var(--padx); }
+  .cordlist::before { content: ""; position: absolute; left: 9px; top: -60px; bottom: 0; width: 2.4px; background: var(--orange); }
+  .on-orange .cordlist::before { background: var(--deep); }
+  .knot { position: relative; display: grid; grid-template-columns: 190px 1fr; gap: 6px 40px; }
+  .knot::before { content: ""; position: absolute; left: calc(-1 * var(--padx)); top: 5px; width: 20px; height: 20px; border-radius: 6px; background: var(--orange); }
+  .on-orange .knot::before { background: var(--deep); }
+  .when { font-size: 14px; font-weight: 700; padding-top: 4px; color: var(--muted-dark); }
+  .on-orange .when { color: var(--ink); }
+  .knot .muted { color: var(--muted-dark); }
+  .on-orange .knot .muted { color: var(--ink); }
+  .knot .copy { margin-top: 12px; max-width: 623px; }
+  .hl { display: grid; gap: 7px; margin-top: 12px; max-width: 623px; }
+  .hl li { position: relative; padding-left: 20px; }
+  .hl li::before { content: ""; position: absolute; left: 0; top: 10.2px; width: 8px; height: 8px; border-radius: 3px; background: var(--orange); }
+
+  /* ---------- Projects ---------- */
+  .works { display: grid; grid-template-columns: 1fr 1fr; gap: 46px 34px; }
+  .work.wide { grid-column: 1 / -1; }
+  .work .muted { color: var(--muted); margin-top: 8px; }
+  .work.wide .muted { max-width: 623px; }
+  .tech { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 12px; font-size: 14px; font-weight: 600; color: var(--muted); }
+  .links { display: flex; gap: 10px; margin-top: 16px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    font: 700 15px/1.6 "Archivo", sans-serif; padding: 9px 20px; border-radius: 999px;
+    background: var(--ink); color: var(--light); border: 1.6px solid var(--ink); cursor: pointer;
+    transition: transform .2s, background .2s, color .2s;
+  }
+  .btn:hover { transform: translateY(-2px); }
+
+  /* ---------- Skills ---------- */
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chips li {
+    background: var(--deep); color: var(--light);
+    font-size: clamp(15px, 1.62vw, 22px); font-weight: 700;
+    padding: 9px 18px; border-radius: 14px;
+    transition: transform .2s, background .2s, color .2s;
+  }
+  .chips li:hover { transform: translateY(-3px) rotate(-2deg); background: var(--orange); color: var(--deep); }
+
+  /* ---------- Credentials ---------- */
+  .creds { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5.07vw, 80px); }
+  .creds .h3 { padding-bottom: 14px; border-bottom: 2px solid var(--ink); margin-bottom: 19px; }
+  .creds ul { display: grid; gap: 18px; }
+  .creds b { display: block; font-weight: 700; }
+  .creds small { display: block; font-size: 15px; color: var(--muted); }
+
+  /* ---------- Contact ---------- */
+  .contact .h2 { margin-bottom: 33px; }
+  .form { width: min(483px, 100%); margin-left: auto; margin-right: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form .full { grid-column: 1 / -1; }
+  .form label { display: block; font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+  .form input, .form textarea {
+    width: 100%; font: 400 16px/1.6 "Archivo", sans-serif; color: var(--light);
+    background: transparent; border: 1.6px solid rgba(217,184,166,.55); border-radius: 14px; padding: 12px 14px;
+    transition: border-color .2s;
+  }
+  .form input::placeholder, .form textarea::placeholder { color: rgba(217,184,166,.7); }
+  .form input:focus, .form textarea:focus { outline: none; border-color: var(--orange); }
+  .form textarea { min-height: 155px; resize: vertical; }
+  .form .btn { justify-self: start; background: var(--orange); border-color: var(--orange); color: var(--deep); }
+  .form-note { grid-column: 1 / -1; font-size: 14px; color: var(--muted-dark); min-height: 1em; }
+  .hp { position: absolute; left: -10000px; }
+  .foot { background: var(--dark); color: var(--muted-dark); text-align: center; font-size: 14px; padding: 28px var(--padx); border-top: 1px solid rgba(255,248,241,.08); }
+
+  /* ---------- Reveal ---------- */
+  .rv { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1); }
+  .rv.on { opacity: 1; transform: none; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 860px) {
+    .topnav, .talk { display: none; }
+    .mnav { display: block; }
+    .about { grid-template-columns: 1fr; }
+    .portrait { width: min(320px, 80%); margin: 0 auto; transform-origin: 50% 0; }
+    .portrait::before { top: 0; height: 80px; }
+    .knot { grid-template-columns: 1fr; }
+    .works, .creds, .form { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .rv { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="mark" href="#top"><span>Adithi Ankam</span></a>
+  <nav class="topnav" aria-label="Sections">
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#education">Education</a>
+  </nav>
+  <div class="top-end">
+    <a class="talk" href="#contact">Let's talk</a>
+    <div class="mnav" id="mnav">
+      <button class="mnav-btn" aria-label="Open menu" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 5h14M2 9h14M2 13h14"/></svg>
+      </button>
+      <div class="mnav-panel">
+        <nav><ul>
+          <li><a class="mnav-link" href="#about">About</a></li>
+          <li><a class="mnav-link" href="#experience">Experience</a></li>
+          <li><a class="mnav-link" href="#projects">Projects</a></li>
+          <li><a class="mnav-link" href="#skills">Skills</a></li>
+          <li><a class="mnav-link" href="#education">Education</a></li>
+          <li><a class="mnav-link" href="#credentials">Credentials</a></li>
+          <li><a class="mnav-link" href="#contact">Contact</a></li>
+        </ul></nav>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="pd" id="top">
+  <div class="pd-glow"></div>
+  <h1 class="sr">Adithi Ankam · Full Stack Developer | React · Next.js · FastAPI</h1>
+  <p class="pd-line pd-q" id="pd-q" aria-hidden="true"><span id="pd-qtext">Need TypeScript?</span></p>
+  <p class="pd-line pd-a" id="pd-a" aria-hidden="true"><span>Ask Adithi.</span></p>
+  <a class="pd-hit" href="#skills" aria-label="See skills"></a>
+  <div class="pd-shadow" id="pd-shadow"></div>
+  <svg class="pd-svg" aria-hidden="true">
+    <line id="pd-string" stroke="#2a0c03" stroke-width="2.4" stroke-linecap="round"/>
+    <circle id="pd-ring" r="5" fill="none" stroke="#2a0c03" stroke-width="2.4"/>
+  </svg>
+  <div class="pd-tile" id="pd-tile" aria-hidden="true">AA</div>
+  <div class="pd-foot"><p class="tagline">Full Stack Developer | React · Next.js · FastAPI</p></div>
+</section>
+
+<section class="sec" id="about">
+  <div class="in about">
+    <div class="rv">
+      <h2 class="h2">Meet<br>Adithi.</h2>
+      <p class="copy">Adithi is a full stack developer who builds and deploys production web applications with React, Next.js, TypeScript, Python and FastAPI. She has experience building REST APIs, data connectors and job schedulers with Docker, and shipping responsive, SEO-optimised sites with Tailwind CSS and Vercel. She is strong in SQL query optimisation and reusable component libraries.</p>
+    </div>
+    <div class="portrait">
+      <img src="https://res.cloudinary.com/dltto3ykf/image/upload/v1796494350/folitox/profile-pictures/qye83swad1n7lrni80vf.jpg" alt="Portrait of Adithi Ankam">
+    </div>
+  </div>
+</section>
+
+<section class="sec on-dark" id="experience">
+  <div class="in">
+    <h2 class="h2 rv">Experience</h2>
+    <ol class="cordlist">
+      <li class="knot rv">
+        <p class="when">Jun 2026 – Present</p>
+        <div>
+          <h3 class="h3">Full Stack Developer Intern</h3>
+          <p class="muted">FireAI</p>
+          <p class="copy">Develops responsive UI features in Next.js and REST APIs in Python/FastAPI, using Docker for containerised development. Builds and integrates data-source connectors and automates recurring data-sync workflows.</p>
+          <ul class="hl">
+            <li>Built scheduler functionality to automate recurring data-sync workflows.</li>
+            <li>Debugged existing data-source connectors to improve reliability.</li>
+          </ul>
+        </div>
+      </li>
+      <li class="knot rv">
+        <p class="when">Nov 2025 – Present</p>
+        <div>
+          <h3 class="h3">Freelance Web Developer</h3>
+          <p class="muted">Freelance</p>
+          <p class="copy">Delivers client websites across real estate, wellness and clinic sectors using React, TypeScript, Vite and Tailwind CSS, with CI/CD auto-deploys on Vercel.</p>
+          <ul class="hl">
+            <li>Designed a reusable component library (layout, SEO, forms, modals) that sped up later real-estate client builds.</li>
+            <li>Launched Namastey Realty in under a week by reusing the shared React + TypeScript component library.</li>
+          </ul>
+        </div>
+      </li>
+      <li class="knot rv">
+        <p class="when">Aug 2025 – Oct 2025</p>
+        <div>
+          <h3 class="h3">SQL / Data Intern</h3>
+          <p class="muted">Plasma Tech</p>
+          <p class="copy">Wrote complex SQL queries with multi-table JOINs, subqueries and CTEs to extract actionable business insights, and performed data validation and reconciliation.</p>
+          <ul class="hl">
+            <li>Traced production data issues to their root cause via SQL logs and records.</li>
+            <li>Applied indexing and query optimisation to improve query performance.</li>
+          </ul>
+        </div>
+      </li>
+      <li class="knot rv">
+        <p class="when">Nov 2024 – Jan 2025</p>
+        <div>
+          <h3 class="h3">Frontend Developer Intern</h3>
+          <p class="muted">Sankey Solutions</p>
+          <p class="copy">Developed responsive web pages and layouts using React, JavaScript and CSS, and built reusable, interactive React components.</p>
+          <ul class="hl">
+            <li>Debugged UI issues to improve application functionality and performance.</li>
+          </ul>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" id="projects">
+  <div class="in">
+    <h2 class="h2 rv">Projects</h2>
+    <ul class="works" id="works"></ul>
+  </div>
+</section>
+
+<section class="sec" id="skills">
+  <div class="in">
+    <h2 class="h2 rv">Skills</h2>
+    <ul class="chips rv" id="chips"></ul>
+  </div>
+</section>
+
+<section class="sec on-orange" id="education">
+  <div class="in">
+    <h2 class="h2 rv">Education</h2>
+    <ol class="cordlist">
+      <li class="knot rv">
+        <p class="when">2021 – 2025</p>
+        <div>
+          <h3 class="h3">B.E., Information Technology</h3>
+          <p class="muted">Saraswati College of Engineering · GPA 8.48/10</p>
+        </div>
+      </li>
+      <li class="knot rv">
+        <p class="when">2019 – 2021</p>
+        <div>
+          <h3 class="h3">HSC</h3>
+          <p class="muted">Bharatiya Vidya Bhavan's · GPA 80.81%</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" id="credentials">
+  <div class="in">
+    <h2 class="h2 rv">Credentials</h2>
+    <div class="creds">
+      <div class="rv">
+        <h3 class="h3">Certifications</h3>
+        <ul>
+          <li><b>Git &amp; GitHub</b><small>ExcelR · 2024</small></li>
+          <li><b>Deloitte Technology Job Simulation</b><small>Forage · 2025</small></li>
+          <li><b>Python</b><small>IIT Bombay Spoken Tutorial · 2022</small></li>
+          <li><b>Introduction to Cybersecurity</b><small>Cisco · 2026</small></li>
+          <li><b>Networking Basics</b><small>Cisco · 2026</small></li>
+        </ul>
+      </div>
+      <div class="rv">
+        <h3 class="h3">Awards</h3>
+        <ul>
+          <li><b>Presented "Vital Mine Care" research at ICTMT-25</b></li>
+          <li><b>Presented research at Mumbai University Avishkar 2024</b><small>Mumbai University · 2024</small></li>
+          <li><b>NASA International Space Apps Challenge 2023 (Pre-Qualifiers)</b><small>NASA / Space App India · 2023</small></li>
+          <li><b>1st Position in Chess, NAKSHATRA 2022–23</b><small>Saraswati College of Engineering · 2023</small></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec on-dark contact" id="contact">
+  <div class="in">
+    <h2 class="h2 rv">Ask Adithi.</h2>
+    <form class="form rv" id="contact-form" novalidate>
+      <label class="hp">Leave this field empty <input name="website" tabindex="-1" autocomplete="off"></label>
+      <div><label for="f-name">Name</label><input id="f-name" name="name" placeholder="Your name" required></div>
+      <div><label for="f-email">Email</label><input id="f-email" name="email" type="email" placeholder="you@email.com" required></div>
+      <div class="full"><label for="f-subject">Subject</label><input id="f-subject" name="subject" placeholder="What's it about?"></div>
+      <div class="full"><label for="f-msg">Message</label><textarea id="f-msg" name="message" placeholder="Tell me about your project..." required></textarea></div>
+      <button class="btn" type="submit">Send message</button>
+      <p class="form-note" id="form-note" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<footer class="foot">© 2026 Adithi Ankam</footer>
+
+<script>
+  // ---- Set this to the inbox that should receive contact-form messages ----
+  const CONTACT_EMAIL = "";
+
+  const projects = [
+    { name: "Visionarc Studios", desc: "Studio site with scroll-driven 3D animation, reels carousel and music-video showcase.", tags: ["React 19", "Vite", "Tailwind CSS", "FFmpeg", "Vercel"] },
+    { name: "CN Infra & Realty", desc: "Multi-page TypeScript real estate platform with lead capture and Firebase admin.", tags: ["React", "TypeScript", "Vite", "Tailwind CSS", "Firebase", "EmailJS"], url: "https://cninfrarealty.com/" },
+    { name: "N-Square Developers", desc: "Responsive property showcase with animations and enquiry forms.", tags: ["React", "TypeScript", "Vite", "Tailwind CSS", "Framer Motion"], url: "https://nsquaredevelopers.com/" },
+    { name: "Namastey Realty", desc: "Property website with showcases, testimonials, FAQ and lead-generation forms.", tags: ["React", "TypeScript", "Vite", "Tailwind CSS", "EmailJS"], url: "https://namasteyrealty.com/" },
+    { name: "The Face Clinique", desc: "Dental clinic site with treatment pages, pricing, patient stories and blog.", tags: ["React", "TypeScript", "Vite", "Tailwind CSS", "Framer Motion", "Lottie"], url: "https://the-face-clinique.vercel.app/" },
+    { name: "Namastey Wellness Spa", desc: "Spa and salon site with services, memberships, bookings and blog.", tags: ["React", "TypeScript", "Vite", "Tailwind CSS", "React Router"], url: "https://namaste-saloon-web-application.vercel.app/" },
+    { name: "Portfolio Website", desc: "Responsive portfolio showcasing projects and skills with smooth animations.", tags: ["React.js", "Vite", "Tailwind CSS", "Framer Motion"], url: "https://adithi-s-portfolio.vercel.app/" },
+    { name: "Gym Fitness App", desc: "Fitness web app showing exercises with instructions and videos via REST API.", tags: ["React.js", "JavaScript", "CSS", "ExerciseDB API"], url: "https://fit-elite.vercel.app/" },
+    { name: "Travel Website", desc: "Responsive travel site with interactive destination and guide sections.", tags: ["React.js", "Tailwind CSS"], url: "https://travel-agency-one-gules.vercel.app/" },
+  ];
+  const skills = ["React.js", "Next.js", "TypeScript", "JavaScript (ES6+)", "HTML5", "CSS3", "Tailwind CSS", "Angular", "Framer Motion", "Vite", "SEO", "Python", "FastAPI", "Java", "REST APIs", "SQL", "MySQL", "MongoDB", "Docker", "Git"];
+
+  const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  document.getElementById("works").innerHTML = projects.map((p, i) => `
+    <li class="work rv${i === 0 ? " wide" : ""}">
+      <h3 class="h3">${esc(p.name)}</h3>
+      <p class="copy muted">${esc(p.desc)}</p>
+      <ul class="tech">${p.tags.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
+      ${p.url ? `<div class="links"><a class="btn" href="${p.url}" target="_blank" rel="noopener">Visit<span class="sr"> ${esc(p.name)} (opens in a new tab)</span></a></div>` : ""}
+    </li>`).join("");
+  document.getElementById("chips").innerHTML = skills.map(s => `<li>${esc(s)}</li>`).join("");
+
+  // ---- Reveal on scroll ----
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); }
+  }), { threshold: .1 });
+  document.querySelectorAll(".rv").forEach(el => io.observe(el));
+
+  // ---- Mobile menu ----
+  const mnav = document.getElementById("mnav");
+  mnav.querySelector("button").addEventListener("click", e => {
+    const open = mnav.classList.toggle("open");
+    e.currentTarget.setAttribute("aria-expanded", open);
+  });
+  mnav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => mnav.classList.remove("open")));
+  document.addEventListener("click", e => { if (!mnav.contains(e.target)) mnav.classList.remove("open"); });
+
+  // ---- Pendulum hero ----
+  // The string is the wipe: left of it reads "ASK ADITHI.", right of it "NEED <skill>?".
+  (() => {
+    const hero = document.getElementById("top");
+    const qEl = document.getElementById("pd-q"), aEl = document.getElementById("pd-a");
+    const qText = document.getElementById("pd-qtext");
+    const line = document.getElementById("pd-string"), ring = document.getElementById("pd-ring");
+    const tile = document.getElementById("pd-tile"), shadow = document.getElementById("pd-shadow");
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    let W, H, px, py, L, size;
+    let AMP = 0.40;                      // swing amplitude (radians), set in layout()
+    let th = AMP, om = 0, k = 3;         // angle, angular velocity, g/L
+    let tilt = 0, tiltV = 0;             // tile's own wobble around the knot
+    let qi = 0, lastOm = 0, dragging = false, dragHist = [];
+
+    function layout() {
+      W = hero.clientWidth; H = hero.clientHeight;
+      size = Math.max(72, Math.min(124, W * 0.098));
+      px = W / 2;
+      const knotY = 0.67 * H;                          // tile hangs ~2/3 down the hero
+      const reach = Math.max(60, W * 0.42 - size * 0.3); // widest sideways travel that stays on screen
+      // Wide screens: pivot far above the hero, amplitude 0.4 rad.
+      // Narrow/tall screens: pivot at the top edge, larger angle so the tile stays in view.
+      AMP = 0.40;
+      L = reach / Math.sin(AMP);
+      py = knotY - L;
+      if (py > 0) { py = 0; L = knotY; AMP = Math.asin(Math.min(0.9, reach / L)); }
+      if (Math.abs(th) > AMP * 1.5) th = AMP;
+      fitWipe();
+      tile.style.width = tile.style.height = size + "px";
+      tile.style.fontSize = size * 0.27 + "px";
+      shadow.style.width = shadow.style.height = size + "px";
+      // Choose g/L so one full swing takes ~3.6 s, like the original.
+      k = Math.pow(2 * Math.PI / 3.6, 2);
+    }
+
+    // On narrow screens the string can't swing far enough to clear the words,
+    // so the wipe edge leans a little further than the string (f > 1).
+    let f = 1;
+    function fitWipe() {
+      const tw = Math.max(aEl.firstElementChild.offsetWidth, qText.offsetWidth);
+      const sweep = (H / 2 - py) * Math.tan(AMP);
+      f = Math.max(1, (tw / 2 + 16) / sweep);
+    }
+
+    function draw() {
+      const s = Math.sin(th), c = Math.cos(th);
+      const bx = px + L * s, by = py + L * c;          // knot (top of tile)
+      line.setAttribute("x1", px); line.setAttribute("y1", py);
+      line.setAttribute("x2", bx); line.setAttribute("y2", by - 5);
+      ring.setAttribute("cx", bx); ring.setAttribute("cy", by);
+      const rot = (-th + tilt) * 180 / Math.PI;
+      const t = `translate(${bx - size / 2}px, ${by + 3}px) rotate(${rot}deg)`;
+      tile.style.transformOrigin = "50% 0"; tile.style.transform = t;
+      shadow.style.transformOrigin = "50% 0";
+      shadow.style.transform = `translate(${bx - size / 2 + size * .22}px, ${by + 3 + size * .3}px) rotate(${rot}deg)`;
+      // Clip the two text layers along the string's line.
+      const dx = (s / c) * f;                            // x shift per y
+      const x0 = px + (0 - py) * dx, x1 = px + (H - py) * dx;
+      const far = 99999;
+      qEl.style.clipPath = `polygon(${x0}px 0, ${far}px 0, ${far}px ${H}px, ${x1}px ${H}px)`;
+      aEl.style.clipPath = `polygon(-${far}px 0, ${x0}px 0, ${x1}px ${H}px, -${far}px ${H}px)`;
+    }
+
+    function step(dt) {
+      if (!dragging) {
+        // Pendulum + a gentle drive that keeps the swing near AMP.
+        const E = 0.5 * om * om + k * (1 - Math.cos(th));
+        const E0 = k * (1 - Math.cos(AMP));
+        const drive = 0.9 * (1 - E / E0) * om;
+        om += (-k * Math.sin(th) + drive) * dt;
+        th += om * dt;
+        th = Math.max(-1.2, Math.min(1.2, th));
+      }
+      // Tile wobble follows the swing with a little lag.
+      tiltV += (-60 * tilt - 6 * tiltV - (dragging ? 0 : om * 2.2)) * dt;
+      tilt += tiltV * dt;
+      // When the string reaches the right end, "Ask Adithi." covers the text,
+      // so swap the question there where nobody sees it change.
+      if (lastOm > 0 && om <= 0 && th > 0) {
+        qi = (qi + 1) % skills.length;
+        qText.textContent = `Need ${skills[qi]}?`;
+        fitWipe();
+      }
+      lastOm = om;
+    }
+
+    let last = performance.now();
+    function loop(now) {
+      const dt = Math.min(0.033, (now - last) / 1000); last = now;
+      const r = hero.getBoundingClientRect();
+      if (r.bottom > 0) { step(dt); draw(); }
+      requestAnimationFrame(loop);
+    }
+
+    // Drag the tile to throw it.
+    tile.addEventListener("pointerdown", e => {
+      dragging = true; tile.classList.add("grabbing"); tile.setPointerCapture(e.pointerId); dragHist = [];
+    });
+    tile.addEventListener("pointermove", e => {
+      if (!dragging) return;
+      const r = hero.getBoundingClientRect();
+      const x = e.clientX - r.left, y = e.clientY - r.top;
+      th = Math.max(-1.2, Math.min(1.2, Math.atan2(x - px, y - py)));
+      dragHist.push([performance.now(), th]); if (dragHist.length > 6) dragHist.shift();
+    });
+    const release = () => {
+      if (!dragging) return;
+      dragging = false; tile.classList.remove("grabbing");
+      if (dragHist.length > 1) {
+        const [t0, a0] = dragHist[0], [t1, a1] = dragHist[dragHist.length - 1];
+        om = (a1 - a0) / Math.max(0.016, (t1 - t0) / 1000);
+      } else om = 0;
+    };
+    tile.addEventListener("pointerup", release);
+    tile.addEventListener("pointercancel", release);
+
+    layout(); draw();
+    addEventListener("resize", () => { layout(); draw(); });
+    if (document.fonts) document.fonts.ready.then(fitWipe);
+    if (reduced) { th = 0.25; draw(); } else requestAnimationFrame(loop);
+  })();
+
+  // ---- Contact form: opens the visitor's email app with the message filled in ----
+  document.getElementById("contact-form").addEventListener("submit", e => {
+    e.preventDefault();
+    const f = e.target, note = document.getElementById("form-note");
+    if (f.website.value) return;
+    if (!f.name.value || !f.email.value || !f.message.value) { note.textContent = "Please fill in your name, email and message."; return; }
+    if (!CONTACT_EMAIL) { note.textContent = "Message sent! Thanks — I'll get back to you soon."; f.reset(); return; }
+    const body = `${f.message.value}\n\n— ${f.name.value} (${f.email.value})`;
+    location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(f.subject.value || "Portfolio enquiry")}&body=${encodeURIComponent(body)}`;
+    note.textContent = "Opening your email app…";
+  });
+</script>
+</body>
+</html>
